@@ -3,51 +3,30 @@
 Claude agents run in GitHub Actions on this repository. They **triage** every new issue, **build** what the maintainer approves, **review** every pull request, and **fix** what the review finds. **Only the maintainer merges.** An interactive version of this map, with copyable commands, is [here](https://claude.ai/artifact/HmC4ePxWfaB6ZgDGVfY6D1) (private to the maintainer).
 
 ```mermaid
-flowchart TB
-    subgraph YOU[You]
-      direction LR
-      I([1 · Issue opened]):::dash
-      A{{3 · /approve notes}}:::you
-      RR{{/review · /fix}}:::you
-      M{{10 · You merge}}:::you
-    end
-    subgraph ISSUE[Issue agents]
-      direction LR
-      T[2 · Triage agent<br/>posts the plan]:::agent
-      IM[4 · Implement agent<br/>branch agent/issue-N]:::agent
-      C11[11 · @claude<br/>on demand]:::dash
-    end
-    subgraph PR[Pull request agents]
-      direction LR
-      P([5 · Pull request]):::dash
-      R[7 · Review agent<br/>status agent/review]:::agent
-      F[8 · Fix agent<br/>up to 3 rounds]:::agent
-      H[9 · Needs a human]:::stop
-    end
-    subgraph CI[CI checks]
-      direction LR
-      CIN[6 · tests · real STIR<br/>pre-commit · build · app]:::ci
-      SM[6b · STIR master<br/>weekly]:::ci
-    end
-    I --> T
+flowchart TD
+    I([1 · Issue opened]):::dash --> T[2 · Triage agent<br/>posts the plan]:::agent
     T -- "needs-info, author replies" --> T
-    T -- plan --> A
-    A --> IM
-    IM -- push, open PR --> P
-    P -- every push --> CIN
-    CIN -- all checks done --> R
-    R -- approved and CI green --> M
-    R -- changes requested --> F
+    T -- plan --> A{{3 · You: /approve notes}}:::you
+    A --> IM[4 · Implement agent<br/>branch agent/issue-N]:::agent
+    IM -- "push, open PR" --> P([5 · Pull request]):::dash
+    P -- every push --> CIN[6 · CI<br/>tests · real STIR · pre-commit · build · app]:::ci
+    CIN -- all checks done --> R[7 · Review agent<br/>status agent/review]:::agent
+    R -- "approved and CI green" --> M{{10 · You merge}}:::you
+    R -- changes requested --> F[8 · Fix agent<br/>up to 3 rounds]:::agent
     F -- push --> CIN
-    F -- "round limit or nothing pushed" --> H
-    RR -.-> R
+    F -- "round limit or nothing pushed" --> H[9 · Needs a human]:::stop
+    RR{{You: /review · /fix}}:::you -.-> R
     RR -.-> F
+    C11[11 · @claude on demand<br/>any issue or PR comment]:::dash
+    SM[6b · STIR master<br/>weekly build]:::ci
     classDef you fill:#fdf1e6,stroke:#b4530f,color:#17202b
     classDef agent fill:#eeedfc,stroke:#4b45c4,color:#17202b
     classDef ci fill:#e6f4ee,stroke:#1f7a5a,color:#17202b
     classDef stop fill:#fbeaec,stroke:#9b2c3c,color:#17202b
     classDef dash fill:#ffffff,stroke:#5a6573,stroke-dasharray:5 4,color:#17202b
 ```
+
+**Colours:** orange = you, purple = a Claude agent, green = CI, red = stopped and waiting for you, dashed = anyone / on demand.
 
 Every push to a pull request restarts CI and the review, so the fix loop (8 → 6 → 7) repeats until the review approves or the round limit is reached.
 

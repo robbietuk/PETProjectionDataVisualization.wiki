@@ -1,41 +1,42 @@
-# PETProjectionDataVisualization developer wiki
+# PETProjectionDataVisualization
 
-PETProjectionDataVisualization is a PySide6 + pyqtgraph viewer for [STIR](https://github.com/UCL/STIR) projection data: sinograms, viewgrams and time-of-flight (TOF) bins. This wiki is the **source of truth for how developers work on the project**: setting up, the code's structure, testing, CI, the Claude agents that triage and build issues, pull requests and releases.
+An interactive viewer for **[STIR](https://github.com/UCL/STIR) PET projection data**. Step through sinograms, viewgrams and tangential slices across every segment, and through the **time-of-flight (TOF)** dimension: one bin at a time, played back as an animation, or collapsed with Sum, Mean or Max. Built with PySide6 and pyqtgraph, for Windows, macOS and Linux.
 
-**Users** installing the viewer should start with the [README](https://github.com/robbietuk/PETProjectionDataVisualization#readme) and the [installation guide](https://github.com/robbietuk/PETProjectionDataVisualization/blob/main/docs/INSTALL.md).
+It opens STIR projection data (Interfile `.hs` and anything else STIR can read), numpy arrays (`.npy`, `.npz`), and a built-in synthetic TOF demo. It started as a rewrite of STIR's `examples/python/projdata_visualisation`.
 
-## Start here
+## Quick start
 
-| I want to… | Read |
+| You have | Do this |
 | --- | --- |
-| Get the code running and the tests passing | [Developer setup](Developer-Setup) |
-| Understand how the code is organised | [Architecture](Architecture) |
-| Know what CI checks and how to run it locally | [Testing and CI](Testing-and-CI) |
-| Report a bug or ask for a feature and have an agent build it | [Agent pipeline](Agent-Pipeline) |
-| Use the agent commands (`/approve`, `/fix`, `@claude`) | [Agent commands and labels](Agent-Commands-and-Labels) |
-| Open or review a pull request | [Pull requests](Pull-Requests) |
-| Cut a release | [Versioning and releases](Versioning-and-Releases) |
-| See what's planned | [Roadmap](Roadmap) |
-| Fix a set-up or workflow problem | [Troubleshooting](Troubleshooting) |
+| Nothing, and just want to look at data | Download the desktop app (STIR included) from [Releases](https://github.com/robbietuk/PETProjectionDataVisualization/releases) |
+| conda (Miniforge) | `conda create -n petpdv -c conda-forge petprojectiondatavisualization` |
+| Python 3.11 or newer | `pip install PETProjectionDataVisualization` (no STIR: numpy files and the demo only) |
 
-## How work flows, in one picture
+Then:
 
-```mermaid
-flowchart LR
-    I[Issue] --> T[Triage agent<br/>posts a plan]
-    T --> A{You: /approve}
-    A --> P[Implement agent<br/>opens a PR]
-    P --> C[CI]
-    C --> R[Review agent]
-    R -->|changes requested| F[Fix agent] --> C
-    R -->|approved, CI green| M[You merge]
+```sh
+pet-projection-data-visualization --demo          # check it works
+pet-projection-data-visualization my_data.hs      # open your data
 ```
 
-The details, commands and guard rails are in [Agent pipeline](Agent-Pipeline).
+The PyPI and conda-forge packages aren't published yet; [Installation](Installation) shows how to install from GitHub in the meantime.
 
-## Ground rules
+## User guide
 
-- Everything reaches `main` through a pull request. Only the maintainer (robbietuk) merges.
-- CI must be green before merging: pre-commit, the tests on three operating systems, real STIR, and the build.
-- User-visible changes get a CHANGELOG entry. The version comes only from git tags.
-- Agents follow [CLAUDE.md](https://github.com/robbietuk/PETProjectionDataVisualization/blob/main/CLAUDE.md); people follow [CONTRIBUTING.md](https://github.com/robbietuk/PETProjectionDataVisualization/blob/main/CONTRIBUTING.md). This wiki explains both.
+| Page | What's in it |
+| --- | --- |
+| [Installation](Installation) | The three ways to install, step by step, and how to check it works |
+| [Opening data](Opening-Data) | From the command line, the window or Python; pointing the viewer at STIR |
+| [Using the viewer](Using-the-Viewer) | Slices, segments, TOF and playback, colour levels, profiles, keyboard shortcuts |
+| [Concepts](Concepts) | Projection data in plain words: segments, views, sinograms, viewgrams, TOF bins |
+| [numpy file format](Numpy-File-Format) | How to save arrays the viewer can open |
+| [FAQ and troubleshooting](FAQ-and-Troubleshooting) | Common problems, known limitations, and what changed from the old STIR tool |
+
+## Developers
+
+Working on the viewer itself, or on an issue with the Claude agents? Start at the **[Developer guide](Developer-Guide)**: set-up, architecture, tests and CI, pull requests, the agent pipeline, releases and the roadmap.
+
+## Get help
+
+- Found a bug or want a feature? [Open an issue](https://github.com/robbietuk/PETProjectionDataVisualization/issues/new): an agent posts a summary and a plan, which the maintainer approves.
+- Licence: Apache-2.0.

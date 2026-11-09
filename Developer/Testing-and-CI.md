@@ -57,4 +57,4 @@ Try it first as **allowed to fail**: in `test.yml`, add an `include` entry with 
 - Failures are posted as **annotations** on the run, and the logs (pytest XML, logs, a smoke screenshot) are uploaded as artifacts for 7 days.
 - `gh pr checks <PR>` lists the checks; `gh run view <run-id> --log-failed` shows the failing log.
 - A pull request **with merge conflicts gets no CI at all**: GitHub doesn't run `pull_request` workflows until the conflicts are resolved.
-- Only maintainers can change workflows; see [Troubleshooting](Troubleshooting#changing-workflow-files).
+- Only maintainers can change workflows; see [Troubleshooting](Developer-Troubleshooting#changing-workflow-files).

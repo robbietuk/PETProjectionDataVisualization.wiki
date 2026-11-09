@@ -2,7 +2,7 @@
 
 ## What you need
 
-- **Python 3.11 or newer.** CI tests 3.11 to 3.15. On macOS, `/usr/bin/python3` is Apple's 3.9, which is too old: see [Troubleshooting](Troubleshooting#python-3-9-on-macos).
+- **Python 3.11 or newer.** CI tests 3.11 to 3.15. On macOS, `/usr/bin/python3` is Apple's 3.9, which is too old: see [Troubleshooting](Developer-Troubleshooting#python-3-9-on-macos).
 - **git** and the **GitHub CLI** (`gh`), signed in with `gh auth login`.
 - Optional: **conda** ([Miniforge](https://github.com/conda-forge/miniforge)), to run the viewer against real STIR.
 - Optional: [uv](https://docs.astral.sh/uv/), a fast way to get any Python version and virtual environment.

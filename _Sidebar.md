@@ -1,21 +1,24 @@
 **[Home](Home)**
 
-**Develop**
-- [Developer setup](Developer-Setup)
+**User guide**
+- [Installation](Installation)
+- [Opening data](Opening-Data)
+- [Using the viewer](Using-the-Viewer)
+- [Concepts](Concepts)
+- [numpy file format](Numpy-File-Format)
+- [FAQ and troubleshooting](FAQ-and-Troubleshooting)
+
+**Developers**
+- **[Developer guide](Developer-Guide)**
+- [Setup](Developer-Setup)
 - [Architecture](Architecture)
 - [Testing and CI](Testing-and-CI)
 - [Pull requests](Pull-Requests)
-
-**Agents**
 - [Agent pipeline](Agent-Pipeline)
-- [Commands and labels](Agent-Commands-and-Labels)
-
-**Ship**
+- [Agent commands and labels](Agent-Commands-and-Labels)
 - [Versioning and releases](Versioning-and-Releases)
 - [Roadmap](Roadmap)
-
-**Help**
-- [Troubleshooting](Troubleshooting)
+- [Troubleshooting](Developer-Troubleshooting)
 
 ---
-[Repository](https://github.com/robbietuk/PETProjectionDataVisualization) · [Issues](https://github.com/robbietuk/PETProjectionDataVisualization/issues) · [Pull requests](https://github.com/robbietuk/PETProjectionDataVisualization/pulls)
+[Repository](https://github.com/robbietuk/PETProjectionDataVisualization) · [Releases](https://github.com/robbietuk/PETProjectionDataVisualization/releases) · [Issues](https://github.com/robbietuk/PETProjectionDataVisualization/issues)

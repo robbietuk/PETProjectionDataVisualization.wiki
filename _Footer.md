@@ -1,0 +1,1 @@
+Source of truth for working on PETProjectionDataVisualization. Rules for agents: [CLAUDE.md](https://github.com/robbietuk/PETProjectionDataVisualization/blob/main/CLAUDE.md) · for people: [CONTRIBUTING.md](https://github.com/robbietuk/PETProjectionDataVisualization/blob/main/CONTRIBUTING.md). Found something out of date? Edit the page or open an issue.
